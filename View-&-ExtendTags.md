@@ -4,7 +4,7 @@
 
 Pour appeler un template, vous pouvez appeler la class `Page` avec sa méthode `show` comme ceci: `(new Page)->show('example');`
 
-Par défaut, le fichier appeler sera dans le dossier `App/Views/templates`. Il **doit avoir** l'extension `.bubu.php`.
+Par défaut, le fichier appelé sera dans le dossier `App/Views/templates`. Il **doit avoir** l'extension `.bubu.php`.
 
 Le chemin d'appel peut être modifier dans le fichier `.env`, au paramètre `TEMPLATES`.
 
