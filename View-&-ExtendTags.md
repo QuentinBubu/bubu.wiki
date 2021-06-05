@@ -8,7 +8,14 @@ Par défaut, le fichier appelé sera dans le dossier `App/Views/templates`. Il *
 
 Le chemin d'appel peut être modifier dans le fichier `.env`, au paramètre `TEMPLATES`.
 
-La fonction show peut prendre en second argument un code HTTP (int) et en troisième, un message qui pourra être affiché par le billet d'une variable `$message` (string)
+L'on peut également spécifier un code HTTP et un message. Attention: vous **pouvez** spécifier un code HTTP sans message, mais vous **ne pouvez pas** spécifier un message **sans** code HTTP.
+
+Pour pouvoir définir un code HTTP et un HTTP message, il vous suffira d'appeler les fonctions `httpCode` (param: int) et `httpMessage` (param: str). Vous __**DEVREZ**__ appeler la fonction `show` en __*dernière*__! Ex: `(new Page)->httpCode(201)->httpMessage('Hello World!')->show('home');`.
+
+Vous pourrez trouver le fichier `src/Http/httpMessages.json` où dedans vous pourrez définir en index un code HTTP et en valeur un message.
+Dans ce cas, vous n'aurez qu'à spécifier un code HTTP et le message sera automatiquement chargé.
+
+Un message spécifié est prioritaire sur un message provenant du fichier `httpMessages.json`.
 
 ## ExtendTags
 
